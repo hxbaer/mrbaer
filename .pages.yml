@@ -10,22 +10,30 @@ content:
     path: _data/home.yml
     fields:
       - name: name
-        label: Name (Überschrift)
+        label: Name (unsichtbar, für Google und Screenreader)
         type: string
         required: true
       - name: tagline
-        label: Tagline
+        label: Satz unter dem Porträt
         type: string
       - name: image
-        label: Bild
+        label: Porträt (im Kreis)
         type: image
-        description: Quadratisch, ca. 1254 × 1254 px, am besten WebP.
+        description: Quadratisch, ca. 640 × 640 px, freigestellt (transparenter Hintergrund), WebP oder PNG.
       - name: image_alt
-        label: Bildbeschreibung (Alt-Text)
+        label: Porträt – Bildbeschreibung (Alt-Text)
         type: string
       - name: instagram
         label: Instagram-Link
         type: string
+      - name: slides
+        label: Hintergrundbilder (Loop)
+        type: object
+        list: true
+        description: Querformat, ca. 2000 px breit, WebP. Jedes Bild läuft ca. 9 Sekunden.
+        fields:
+          - { name: image, label: Bild, type: image }
+          - { name: alt, label: Bildbeschreibung, type: string }
       - name: seo_title
         label: "SEO: Seitentitel (Browser-Tab, Google)"
         type: string
