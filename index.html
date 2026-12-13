@@ -53,9 +53,7 @@ layout: null
   .ig svg { width: 24px; height: 24px; }
   .ig:hover, .ig:focus-visible { background: var(--ivory); color: #0f1a22; border-color: var(--ivory); outline: none; }
   @keyframes up { from { opacity: 0; transform: translateY(16px); } }
-  .bar { position: fixed; left: 0; bottom: 0; height: 2px; width: 100%; background: rgba(230,211,179,.7); transform-origin: left; animation: bar 9s linear infinite; z-index: 3; }
-  @keyframes bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .film figure:first-child { opacity: 1; } .bar { display: none; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .film figure:first-child { opacity: 1; } }
 </style>
 </head>
 <body>
@@ -71,6 +69,5 @@ layout: null
   <p class="tag">{{ d.tagline | escape }}</p>
   <a class="ig" href="{{ d.instagram | escape }}" target="_blank" rel="noopener" aria-label="{{ d.name | escape }} on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a>
 </main>
-<div class="bar" aria-hidden="true"></div>
 </body>
 </html>
