@@ -79,6 +79,17 @@ layout: null
 
   <img class="band" src="{{ d.hero_image }}" alt="{{ d.hero_image_alt | escape }}" width="1920" height="1280" fetchpriority="high">
 
+  <section class="about" id="about">
+    <div class="wrap grid">
+      <h2 class="label" style="font-size: 15px; font-weight: 700; letter-spacing: 0"><span class="num">01</span> About</h2>
+      <img src="{{ d.portrait }}" alt="{{ d.portrait_alt | escape }}" width="1122" height="1402" loading="lazy">
+      <div class="text">
+        <h2>{{ d.about_heading | escape }}</h2>
+        <p>{{ d.about_text | escape }} <a href="{{ d.about_link }}">{{ d.about_link_label | escape }}</a>.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="journal" id="journal">
     <div class="wrap grid">
       <h2 class="label"><span class="num">02</span> Journal</h2>
@@ -91,17 +102,6 @@ layout: null
           <a class="more" href="{{ post.url }}">Read <span class="num">→</span></a>
         </article>
 {%- endfor %}
-      </div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="wrap grid">
-      <h2 class="label" style="font-size: 15px; font-weight: 700; letter-spacing: 0"><span class="num">01</span> About</h2>
-      <img src="{{ d.portrait }}" alt="{{ d.portrait_alt | escape }}" width="1122" height="1402" loading="lazy">
-      <div class="text">
-        <h2>{{ d.about_heading | escape }}</h2>
-        <p>{{ d.about_text | escape }} <a href="{{ d.about_link }}">{{ d.about_link_label | escape }}</a>.</p>
       </div>
     </div>
   </section>
