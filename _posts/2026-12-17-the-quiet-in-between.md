@@ -1,7 +1,7 @@
 ---
 title: "The quiet in between"
 date: 2026-12-17
-teaser: "On buying less and scrolling less, and what a good hotel room taught me about both."
+teaser: "On buying less, scrolling less and leaving room for what matters."
 ---
 
 Today, most of what we buy, we first saw on a screen. The shop, the advertisement and the conversation with friends all fit into the same pocket now. That is not a complaint, just how things are.
