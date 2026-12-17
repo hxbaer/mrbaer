@@ -29,35 +29,28 @@ layout: null
   .band { display: block; width: 100%; height: clamp(300px, 43vw, 620px); object-fit: cover; object-position: center 55%; }
 
   .label { grid-column: span 3; font-size: 15px; font-weight: 700; }
-  .journal { padding: 96px 0; scroll-margin-top: 24px; }
-  .notes { grid-column: span 9; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  .note { border-top: 2px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
-  .note .meta { font-size: 13px; color: var(--muted); }
-  .note h3 { font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
-  .note p { font-size: 16px; line-height: 1.55; color: #444; }
-  .note .more { font-size: 15px; font-weight: 700; margin-top: 4px; }
-  .note a.cover:hover h3 { color: var(--blue); }
 
   .about { background: var(--grey); padding: 96px 0; scroll-margin-top: 0; }
   .about .grid { align-items: start; }
   .about img { grid-column: span 3; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; filter: grayscale(1); }
-  .about .text { grid-column: span 6; align-self: center; display: flex; flex-direction: column; gap: 20px; }
+  .about .text { grid-column: span 6; align-self: start; display: flex; flex-direction: column; gap: 20px; }
   .about h2 { font-size: 38px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; }
   .about p { font-size: 17px; line-height: 1.6; color: #444; }
-  .about p a { border-bottom: 2px solid var(--blue); }
+  .about .welcome p { font-size: 18px; line-height: 1.65; color: #333; margin-bottom: 0.9em; }
+  .about .welcome p:last-child { margin-bottom: 0; }
+  .about .sign { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .about .links { display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px; font-weight: 700; border-top: 2px solid var(--ink); padding-top: 16px; margin-top: 8px; }
 
   @media (max-width: 1000px) {
     .hero h1 { grid-column: 1 / -1; }
     .hero .aside { grid-column: 1 / span 6; }
-    .notes { grid-template-columns: 1fr; }
   }
   @media (max-width: 760px) {
     .hero .grid { padding-top: 40px; padding-bottom: 36px; }
     .hero .aside { grid-column: 1 / -1; }
-    .label, .notes, .about img, .about .text { grid-column: 1 / -1; }
+    .label, .about img, .about .text { grid-column: 1 / -1; }
     .about img { max-width: 260px; }
     .about h2 { font-size: 30px; }
-    .journal { padding: 64px 0; }
     .about { padding: 64px 0; }
   }
 </style>
@@ -85,26 +78,16 @@ layout: null
       <img src="{{ d.portrait }}" alt="{{ d.portrait_alt | escape }}" width="1122" height="1402" loading="lazy">
       <div class="text">
         <h2>{{ d.about_heading | escape }}</h2>
-        <p>{{ d.about_text | escape }} <a href="{{ d.about_link }}">{{ d.about_link_label | escape }}</a>.</p>
+        <div class="welcome">{{ d.welcome | markdownify }}</div>
+        <p class="sign">{{ d.signature | escape }}</p>
+        <div class="links">
+          <a href="/journal/">Read the journal <span class="num">→</span></a>
+          <a href="{{ d.about_link }}">{{ d.about_text | escape }} <span class="num">→</span></a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="journal" id="journal">
-    <div class="wrap grid">
-      <h2 class="label"><span class="num">02</span> Journal</h2>
-      <div class="notes">
-{%- for post in site.posts limit: 6 %}
-        <article class="note">
-          <p class="meta">{{ post.date | date: "%-d %B %Y" }}</p>
-          <a class="cover" href="{{ post.url }}"><h3>{{ post.title | escape }}</h3></a>
-          {% if post.teaser %}<p>{{ post.teaser | escape }}</p>{% endif %}
-          <a class="more" href="{{ post.url }}">Read <span class="num">→</span></a>
-        </article>
-{%- endfor %}
-      </div>
-    </div>
-  </section>
 </main>
 
 {% include foot.html %}

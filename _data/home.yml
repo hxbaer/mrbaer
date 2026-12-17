@@ -9,8 +9,15 @@ hero_image: "/images/zuerichsee-alpen.webp"
 hero_image_alt: "View over Lake Zurich to the snow-covered Alps"
 hero_credit: ""
 about_heading: "Own less. Notice more."
-about_text: "For my professional work, see"
-about_link_label: "hansbaer.ch"
+welcome: |
+  Welcome. This is my digital journal: a quiet corner of the internet where I write things down instead of scrolling past them.
+
+  It is not a blog with a schedule and not a feed. Just notes on living with less, on the small things worth noticing, and on staying calm in a world that never really goes offline.
+
+  I write when there is something to say. Thank you for taking the time to read.
+signature: "Hans X. Baer"
+about_text: "Professional work: hansbaer.ch"
+journal_intro: "Notes on living with less and noticing more. Written when there is something to say."
 about_link: "https://www.hansbaer.ch"
 portrait: "/images/hans-baer-portrait-sw.webp"
 portrait_alt: "Portrait of Hans X. Baer"

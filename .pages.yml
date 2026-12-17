@@ -35,8 +35,10 @@ content:
       - { name: hero_image_alt, label: Breites Bild – Bildbeschreibung (Alt-Text), type: string }
       - { name: hero_credit, label: Bildnachweis (erscheint in der Fusszeile), type: string }
       - { name: about_heading, label: "About: Satz", type: string }
-      - { name: about_text, label: "About: Text vor dem Link", type: string }
-      - { name: about_link_label, label: "About: Linktext", type: string }
+      - { name: welcome, label: "About: Willkommenstext", type: rich-text }
+      - { name: signature, label: "About: Unterschrift", type: string }
+      - { name: about_text, label: "About: Linktext zur beruflichen Seite", type: string }
+      - { name: journal_intro, label: "Journal-Seite: Einleitung", type: text }
       - { name: about_link, label: "About: Link", type: string }
       - { name: portrait, label: Porträt, type: image, description: "Hochformat 4:5, wird schwarz-weiss angezeigt." }
       - { name: portrait_alt, label: Porträt – Bildbeschreibung (Alt-Text), type: string }

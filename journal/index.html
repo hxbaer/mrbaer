@@ -1,0 +1,78 @@
+---
+layout: null
+permalink: /journal/
+---
+{% assign d = site.data.home %}<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+<title>Journal – {{ d.name | escape }}</title>
+<meta name="description" content="{{ d.journal_intro | escape }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.mrbaer.ch/journal/">
+<meta property="og:title" content="Journal – {{ d.name | escape }}">
+<meta property="og:description" content="{{ d.journal_intro | escape }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.mrbaer.ch/journal/">
+<meta property="og:image" content="https://www.mrbaer.ch{{ d.share_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  .jhead .grid { padding-top: 72px; padding-bottom: 64px; align-items: start; }
+  .jhead h1 { grid-column: span 9; font-weight: 700; font-size: clamp(64px, 11.6vw, 168px); line-height: 0.9; letter-spacing: -0.045em; }
+  .jhead .aside { grid-column: span 3; font-size: 15px; line-height: 1.5; color: var(--muted); padding-top: calc(clamp(64px, 11.6vw, 168px) * 0.06); }
+  .jhead .aside .num { font-weight: 700; display: block; margin-bottom: 12px; }
+  .list { padding-bottom: 120px; }
+  .entry-row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; padding: 28px 0; border-top: 1px solid #DADADA; align-items: baseline; }
+  .entry-row:first-child { border-top: 2px solid var(--ink); }
+  .entry-row .date { grid-column: span 3; font-size: 15px; color: var(--muted); }
+  .entry-row .main { grid-column: span 7; display: flex; flex-direction: column; gap: 8px; }
+  .entry-row h2 { font-size: 34px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
+  .entry-row p { font-size: 17px; line-height: 1.55; color: #444; }
+  .entry-row .read { grid-column: span 2; text-align: right; font-size: 15px; font-weight: 700; }
+  .entry-row:hover h2 { color: var(--blue); }
+  @media (max-width: 1000px) {
+    .jhead h1 { grid-column: 1 / -1; }
+    .jhead .aside { grid-column: 1 / span 6; padding-top: 0; }
+  }
+  @media (max-width: 760px) {
+    .jhead .grid { padding-top: 40px; padding-bottom: 40px; }
+    .jhead .aside { grid-column: 1 / -1; }
+    .entry-row .date, .entry-row .main, .entry-row .read { grid-column: 1 / -1; text-align: left; }
+    .entry-row { gap: 10px; }
+    .entry-row h2 { font-size: 28px; }
+    .list { padding-bottom: 72px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html %}
+<main>
+  <section class="jhead">
+    <div class="wrap grid">
+      <h1>Journal</h1>
+      <div class="aside">
+        <span class="num">02</span>
+        <p>{{ d.journal_intro | escape }}</p>
+      </div>
+    </div>
+  </section>
+  <section class="list">
+    <div class="wrap">
+{%- for post in site.posts %}
+      <a class="entry-row" href="{{ post.url }}">
+        <time class="date" datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%-d %B %Y" }}</time>
+        <div class="main">
+          <h2>{{ post.title | escape }}</h2>
+          {% if post.teaser %}<p>{{ post.teaser | escape }}</p>{% endif %}
+        </div>
+        <span class="read">Read <span class="num">→</span></span>
+      </a>
+{%- endfor %}
+    </div>
+  </section>
+</main>
+{% include foot.html %}
+</body>
+</html>
