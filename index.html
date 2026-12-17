@@ -82,11 +82,9 @@ layout: null
     <div class="wrap grid">
       <h2 class="label"><span class="num">02</span> Journal</h2>
       <div class="notes">
-{%- assign total = site.posts | size %}
 {%- for post in site.posts limit: 6 %}
-{%- assign n = total | minus: forloop.index0 %}
         <article class="note">
-          <p class="meta">Notiz {% if n < 10 %}0{% endif %}{{ n }} · {{ post.date | date: "%-d %B %Y" }}</p>
+          <p class="meta">{{ post.date | date: "%-d %B %Y" }}</p>
           <a class="cover" href="{{ post.url }}"><h3>{{ post.title | escape }}</h3></a>
           {% if post.teaser %}<p>{{ post.teaser | escape }}</p>{% endif %}
           <a class="more" href="{{ post.url }}">Read <span class="num">→</span></a>
