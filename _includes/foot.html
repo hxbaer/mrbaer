@@ -1,13 +1,9 @@
 {% assign d = site.data.home %}<footer class="foot" id="contact">
   <div class="wrap grid">
-    <p class="brand">{{ d.name | escape }}</p>
+    <p class="copy">© {{ site.time | date: "%Y" }} Hans X. Baer{% assign credit = d.hero_credit | strip %}{% if credit != "" %} · {{ credit | escape }}{% endif %}</p>
     <div class="links">
       <a href="{{ d.instagram }}" rel="noopener">{{ d.instagram_label | escape }}</a>
       <a href="mailto:{{ d.email }}">{{ d.email | escape }}</a>
-    </div>
-    <div class="small">
-      <span>© {{ site.time | date: "%Y" }} Hans X. Baer</span>
-      {% assign credit = d.hero_credit | strip %}{% if credit != "" %}<span>{{ credit | escape }}</span>{% endif %}
     </div>
   </div>
 </footer>

@@ -29,10 +29,8 @@
   .foot a { color: #fff; }
   .foot a:hover, .foot a:focus-visible { color: #8EC3EE; }
   .foot .grid { font-size: 15px; align-items: baseline; }
-  .foot .brand { grid-column: span 6; }
+  .foot .copy { grid-column: span 6; color: #A8A8A8; }
   .foot .links { grid-column: span 6; display: flex; gap: 32px; flex-wrap: wrap; justify-content: flex-end; }
-  .foot .small { grid-column: 1 / -1; margin-top: 28px; font-size: 13px; color: #A8A8A8; display: flex; gap: 24px; flex-wrap: wrap; }
-  .foot .small a { color: #A8A8A8; }
 
   @media (max-width: 760px) {
     .wrap { padding: 0 22px; }
@@ -40,6 +38,7 @@
     .top .grid { padding-top: 24px; padding-bottom: 24px; }
     .brand, .nav { grid-column: 1 / -1; }
     .nav { justify-content: flex-start; gap: 20px; }
-    .foot .brand, .foot .links { grid-column: 1 / -1; justify-content: flex-start; }
+    .foot .copy, .foot .links { grid-column: 1 / -1; justify-content: flex-start; }
+    .foot .copy { order: 2; }
   }
 </style>
