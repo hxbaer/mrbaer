@@ -4,52 +4,50 @@ media:
   output: /images
   extensions: [webp, jpg, jpeg, png, svg]
 content:
+  - name: journal
+    label: Journal
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - { name: title, label: Titel, type: string, required: true }
+      - { name: date, label: Datum, type: date, required: true }
+      - { name: teaser, label: Kurztext (Vorschau auf der Startseite und bei Google), type: text }
+      - { name: body, label: Text, type: rich-text }
   - name: home
     label: Startseite
     type: file
     path: _data/home.yml
     fields:
-      - name: name
-        label: Name (unsichtbar, für Google und Screenreader)
-        type: string
-        required: true
-      - name: tagline
-        label: Satz unter dem Porträt
-        type: string
-      - name: image
-        label: Porträt (im Kreis)
-        type: image
-        description: Quadratisch, ca. 640 × 640 px, freigestellt (transparenter Hintergrund), WebP oder PNG.
-      - name: image_alt
-        label: Porträt – Bildbeschreibung (Alt-Text)
-        type: string
-      - name: instagram
-        label: Instagram-Link
-        type: string
-      - name: slides
-        label: Hintergrundbilder (Loop)
-        type: object
-        list: true
-        description: Querformat, ca. 2000 px breit, WebP. Jedes Bild läuft ca. 9 Sekunden.
-        fields:
-          - { name: image, label: Bild, type: image }
-          - { name: alt, label: Bildbeschreibung, type: string }
-      - name: seo_title
-        label: "SEO: Seitentitel (Browser-Tab, Google)"
-        type: string
-      - name: seo_description
-        label: "SEO: Beschreibung für Google"
-        type: text
-      - name: share_description
-        label: "Teilen: Beschreibung (Vorschau auf WhatsApp, LinkedIn etc.)"
-        type: text
-      - name: share_image
-        label: "Teilen: Vorschaubild"
-        type: image
-        description: 1200 × 1200 px, JPG.
-      - name: share_image_alt
-        label: "Teilen: Alt-Text des Vorschaubilds"
-        type: string
+      - { name: name, label: Name / Logo, type: string, required: true }
+      - { name: tagline_1, label: Leitsatz Zeile 1, type: string }
+      - { name: tagline_2, label: Leitsatz Zeile 2, type: string }
+      - { name: place, label: Ort, type: string }
+      - { name: coordinates, label: Koordinaten, type: string }
+      - { name: intro, label: Kurztext neben dem Leitsatz, type: text }
+      - { name: hero_image, label: Breites Bild, type: image, description: "Querformat, ca. 1920 px breit, WebP." }
+      - { name: hero_image_alt, label: Breites Bild – Bildbeschreibung (Alt-Text), type: string }
+      - { name: hero_credit, label: Bildnachweis (erscheint in der Fusszeile), type: string }
+      - { name: about_heading, label: "About: Satz", type: string }
+      - { name: about_text, label: "About: Text vor dem Link", type: string }
+      - { name: about_link_label, label: "About: Linktext", type: string }
+      - { name: about_link, label: "About: Link", type: string }
+      - { name: portrait, label: Porträt, type: image, description: "Hochformat 4:5, wird schwarz-weiss angezeigt." }
+      - { name: portrait_alt, label: Porträt – Bildbeschreibung (Alt-Text), type: string }
+      - { name: instagram, label: Instagram-Link, type: string }
+      - { name: instagram_label, label: Instagram-Linktext, type: string }
+      - { name: email, label: E-Mail, type: string }
+      - { name: seo_title, label: "SEO: Seitentitel (Browser-Tab, Google)", type: string }
+      - { name: seo_description, label: "SEO: Beschreibung für Google", type: text }
+      - { name: share_description, label: "Teilen: Beschreibung (Vorschau auf WhatsApp, LinkedIn etc.)", type: text }
+      - { name: share_image, label: "Teilen: Vorschaubild", type: image, description: "1200 × 630 px, JPG." }
+      - { name: share_image_alt, label: "Teilen: Alt-Text des Vorschaubilds", type: string }
   - name: notfound
     label: Fehlerseite (404)
     type: file

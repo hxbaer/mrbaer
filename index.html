@@ -1,80 +1,113 @@
 ---
 layout: null
 ---
-{% assign d = site.data.home %}{% assign n = d.slides | size %}{% if n < 1 %}{% assign n = 1 %}{% endif %}{% assign total = n | times: 9 %}{% assign pin = 180.0 | divided_by: total %}{% assign phold = 900.0 | divided_by: total %}{% assign pout = 1080.0 | divided_by: total %}<!DOCTYPE html>
+{% assign d = site.data.home %}<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+{% include head.html %}
 <title>{{ d.seo_title | escape }}</title>
+<meta name="description" content="{{ d.seo_description | escape }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.mrbaer.ch/">
 <meta property="og:title" content="{{ d.seo_title | escape }}">
 <meta property="og:description" content="{{ d.share_description | escape }}">
-<meta property="og:type" content="profile">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://www.mrbaer.ch/">
 <meta property="og:image" content="https://www.mrbaer.ch{{ d.share_image }}">
 <meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="{{ d.share_image_alt | escape }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0f1a22">
-<meta name="robots" content="index, follow">
-<meta name="description" content="{{ d.seo_description | escape }}">
-<link rel="canonical" href="https://www.mrbaer.ch/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preload" href="fonts/cormorant-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{ d.hero_image }}" as="image">
 <style>
-  @font-face { font-family: "Cormorant Garamond"; src: url("fonts/cormorant-400.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-  :root { color-scheme: dark; --ivory: #f6f1e7; }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; }
-  body { background: #0f1a22; color: var(--ivory); font-family: "Cormorant Garamond", Georgia, serif; overflow: hidden; -webkit-font-smoothing: antialiased; }
+  .hero .grid { padding-top: 72px; padding-bottom: 56px; align-items: end; }
+  .hero h1 { grid-column: span 9; font-weight: 700; font-size: clamp(64px, 11.6vw, 168px); line-height: 0.9; letter-spacing: -0.045em; }
+  .hero .aside { grid-column: span 3; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; padding-bottom: 14px; }
+  .zh { width: 22px; height: 22px; border: 1px solid var(--blue); background: linear-gradient(to bottom left, #fff 50%, var(--blue) 50%); }
+  .hero .place { font-weight: 500; }
+  .hero .intro { color: var(--muted); }
+  .band { display: block; width: 100%; height: clamp(300px, 43vw, 620px); object-fit: cover; object-position: center 55%; }
 
-  .film { position: fixed; inset: 0; overflow: hidden; }
-  .film figure { position: absolute; inset: 0; opacity: 0; animation: show {{ total }}s linear var(--dl) infinite; }
-  .film figure:first-child { opacity: 1; }
-  .film img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: var(--o); animation: drift {{ total }}s linear var(--dl) infinite; }
-  @keyframes show { 0% { opacity: 0; } {{ pin }}% { opacity: 1; } {{ phold }}% { opacity: 1; } {{ pout }}% { opacity: 0; } 100% { opacity: 0; } }
-  @keyframes drift { 0% { transform: scale(1.02) translate(0,0); } {{ pout }}% { transform: scale(1.16) translate(var(--x), var(--y)); } 100% { transform: scale(1.16) translate(var(--x), var(--y)); } }
-  .film::after { content: ""; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(180deg, rgba(10,16,22,.25) 0%, rgba(10,16,22,0) 30%, rgba(10,16,22,0) 50%, rgba(10,16,22,.7) 85%, rgba(10,16,22,.85) 100%); }
+  .label { grid-column: span 3; font-size: 15px; font-weight: 700; }
+  .journal { padding: 96px 0; scroll-margin-top: 24px; }
+  .notes { grid-column: span 9; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+  .note { border-top: 2px solid var(--ink); padding-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .note .meta { font-size: 13px; color: var(--muted); }
+  .note h3 { font-size: 28px; line-height: 1.1; font-weight: 500; letter-spacing: -0.02em; }
+  .note p { font-size: 16px; line-height: 1.55; color: #444; }
+  .note .more { font-size: 15px; font-weight: 700; margin-top: 4px; }
+  .note a.cover:hover h3 { color: var(--blue); }
 
-  .card { position: fixed; left: 0; right: 0; bottom: calc(clamp(32px,8vh,80px) + env(safe-area-inset-bottom)); z-index: 2; display: grid; justify-items: center; text-align: center; padding: 0 20px; animation: up 1.8s cubic-bezier(.2,.7,.2,1) .4s both; }
-  .ring { position: relative; width: clamp(180px,20vw,260px); aspect-ratio: 1; border-radius: 50%; margin-bottom: clamp(26px,4.5vh,44px);
-    border: 1px solid rgba(246,241,231,.55); box-shadow: 0 24px 60px rgba(0,0,0,.35), 0 0 40px rgba(255,214,160,.18); }
-  .face { position: absolute; inset: 0; clip-path: circle(50%); }
-  .face > img { position: relative; z-index: 2; width: 100%; height: 100%; object-fit: cover; display: block; }
-  .mini { position: fixed; inset: 0; z-index: 0; overflow: hidden; }
-  .mini figure { position: absolute; inset: 0; opacity: 0; animation: show {{ total }}s linear var(--dl) infinite; }
-  .mini figure:first-child { opacity: 1; }
-  .mini img { width: 100%; height: 100%; object-fit: cover; display: block; transform-origin: var(--o); animation: drift {{ total }}s linear var(--dl) infinite; }
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .tag { font-weight: 400; font-size: clamp(25px,2.7vw,33px); line-height: 1.2; letter-spacing: .01em; color: #fffaf1; text-shadow: 0 2px 18px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.35); }
-  .ig { display: inline-flex; margin-top: clamp(30px,5.5vh,52px); width: 58px; height: 58px; align-items: center; justify-content: center; border-radius: 50%; text-decoration: none;
-    color: var(--ivory); border: 1px solid rgba(246,241,231,.5);
-    background: radial-gradient(circle at 50% 30%, rgba(255,244,222,.22), rgba(10,16,22,.28) 80%); -webkit-backdrop-filter: blur(16px) saturate(1.25); backdrop-filter: blur(16px) saturate(1.25);
-    box-shadow: 0 12px 30px rgba(0,0,0,.3), 0 0 24px rgba(255,214,160,.14); transition: background .4s, color .4s, border-color .4s; }
-  .ig svg { width: 24px; height: 24px; }
-  .ig:hover, .ig:focus-visible { background: var(--ivory); color: #0f1a22; border-color: var(--ivory); outline: none; }
-  @keyframes up { from { opacity: 0; } }
-  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .film figure:first-child { opacity: 1; } }
+  .about { background: var(--grey); padding: 96px 0; scroll-margin-top: 0; }
+  .about .grid { align-items: start; }
+  .about img { grid-column: span 3; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 20%; filter: grayscale(1); }
+  .about .text { grid-column: span 6; display: flex; flex-direction: column; gap: 20px; }
+  .about h2 { font-size: 38px; line-height: 1.15; font-weight: 500; letter-spacing: -0.02em; }
+  .about p { font-size: 17px; line-height: 1.6; color: #444; }
+  .about p a { border-bottom: 2px solid var(--blue); }
+
+  @media (max-width: 1000px) {
+    .hero h1 { grid-column: 1 / -1; }
+    .hero .aside { grid-column: 1 / span 6; }
+    .notes { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .hero .grid { padding-top: 40px; padding-bottom: 36px; }
+    .hero .aside { grid-column: 1 / -1; }
+    .label, .notes, .about img, .about .text { grid-column: 1 / -1; }
+    .about img { max-width: 260px; }
+    .about h2 { font-size: 30px; }
+    .journal, .about { padding: 64px 0; }
+  }
 </style>
 </head>
 <body>
-<div class="film" aria-hidden="true">
-{%- assign moves = "60% 40%;-2%;1%|40% 60%;2%;-1.5%|50% 50%;-1.5%;1.5%|50% 60%;2%;0%|45% 40%;-2%;-1%" | split: "|" %}
-{%- for s in d.slides %}{% assign i = forloop.index0 %}{% assign k = i | modulo: 5 %}{% assign m = moves[k] | split: ";" %}
-  <figure style="--dl:{{ i | times: 9 }}s;--o:{{ m[0] }};--x:{{ m[1] }};--y:{{ m[2] }}"><img src="{{ s.image }}" alt="{{ s.alt | escape }}"{% if forloop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %}></figure>
+{% include top.html %}
+
+<main>
+  <section class="hero">
+    <div class="wrap grid">
+      <h1>{{ d.tagline_1 | escape }}<br>{{ d.tagline_2 | escape }}</h1>
+      <div class="aside">
+        <div class="zh" aria-hidden="true"></div>
+        <p class="place">{{ d.place | escape }}<br>{{ d.coordinates | escape }}</p>
+        <p class="intro">{{ d.intro | escape }}</p>
+      </div>
+    </div>
+  </section>
+
+  <img class="band" src="{{ d.hero_image }}" alt="{{ d.hero_image_alt | escape }}" width="1920" height="1280" fetchpriority="high">
+
+  <section class="journal" id="journal">
+    <div class="wrap grid">
+      <h2 class="label"><span class="num">02</span> Journal</h2>
+      <div class="notes">
+{%- assign total = site.posts | size %}
+{%- for post in site.posts limit: 6 %}
+{%- assign n = total | minus: forloop.index0 %}
+        <article class="note">
+          <p class="meta">Notiz {% if n < 10 %}0{% endif %}{{ n }} · {{ post.date | date: "%-d %B %Y" }}</p>
+          <a class="cover" href="{{ post.url }}"><h3>{{ post.title | escape }}</h3></a>
+          {% if post.teaser %}<p>{{ post.teaser | escape }}</p>{% endif %}
+          <a class="more" href="{{ post.url }}">Read <span class="num">→</span></a>
+        </article>
 {%- endfor %}
-</div>
-<main class="card">
-  <h1 class="sr">{{ d.name | escape }}</h1>
-  <div class="ring"><div class="face"><div class="mini" aria-hidden="true">
-{%- for s in d.slides %}{% assign i = forloop.index0 %}{% assign k = i | modulo: 5 %}{% assign m = moves[k] | split: ";" %}<figure style="--dl:{{ i | times: 9 }}s;--o:{{ m[0] }};--x:{{ m[1] }};--y:{{ m[2] }}"><img src="{{ s.image }}" alt=""></figure>{% endfor -%}
-  </div><img src="{{ d.image }}" width="640" height="640" alt="{{ d.image_alt | escape }}" fetchpriority="high"></div></div>
-  <p class="tag">{{ d.tagline | escape }}</p>
-  <a class="ig" href="{{ d.instagram | escape }}" target="_blank" rel="noopener" aria-label="{{ d.name | escape }} on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap grid">
+      <h2 class="label" style="font-size: 15px; font-weight: 700; letter-spacing: 0"><span class="num">01</span> About</h2>
+      <img src="{{ d.portrait }}" alt="{{ d.portrait_alt | escape }}" width="1122" height="1402" loading="lazy">
+      <div class="text">
+        <h2>{{ d.about_heading | escape }}</h2>
+        <p>{{ d.about_text | escape }} <a href="{{ d.about_link }}">{{ d.about_link_label | escape }}</a>.</p>
+      </div>
+    </div>
+  </section>
 </main>
+
+{% include foot.html %}
 </body>
 </html>

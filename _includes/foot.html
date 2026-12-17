@@ -1,0 +1,13 @@
+{% assign d = site.data.home %}<footer class="foot" id="contact">
+  <div class="wrap grid">
+    <p class="brand">{{ d.name | escape }}</p>
+    <div class="links">
+      <a href="{{ d.instagram }}" rel="noopener">{{ d.instagram_label | escape }}</a>
+      <a href="mailto:{{ d.email }}">{{ d.email | escape }}</a>
+    </div>
+    <div class="small">
+      <span>© {{ site.time | date: "%Y" }} Hans X. Baer</span>
+      {% if d.hero_credit %}<span>{{ d.hero_credit | escape }}</span>{% endif %}
+    </div>
+  </div>
+</footer>

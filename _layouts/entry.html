@@ -1,0 +1,59 @@
+{% assign d = site.data.home %}<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+<title>{{ page.title | escape }} – {{ d.name | escape }}</title>
+<meta name="description" content="{{ page.teaser | default: d.seo_description | escape }}">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.mrbaer.ch{{ page.url }}">
+<meta property="og:title" content="{{ page.title | escape }} – {{ d.name | escape }}">
+<meta property="og:description" content="{{ page.teaser | default: d.share_description | escape }}">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.mrbaer.ch{{ page.url }}">
+<meta property="og:image" content="https://www.mrbaer.ch{{ d.share_image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  .entry .grid { padding-top: 80px; padding-bottom: 110px; }
+  .entry .side { grid-column: span 3; font-size: 15px; line-height: 1.5; }
+  .entry .side .back { font-weight: 700; display: inline-block; margin-bottom: 18px; }
+  .entry .side p { color: var(--muted); }
+  .entry article { grid-column: 4 / span 7; }
+  .entry h1 { font-weight: 700; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 48px; }
+  .body { font-size: 19px; line-height: 1.65; color: #222; }
+  .body p { margin-bottom: 1.1em; }
+  .body ul { margin: 0 0 1.2em; padding-left: 0; list-style: none; border-top: 2px solid var(--ink); }
+  .body li { padding: 12px 0 12px 28px; border-bottom: 1px solid #DADADA; position: relative; }
+  .body li::before { content: ""; position: absolute; left: 0; top: 21px; width: 10px; height: 10px; background: var(--blue); }
+  .body strong { font-weight: 700; }
+  .body p:last-child { font-weight: 500; }
+  @media (max-width: 1000px) {
+    .entry .side { grid-column: 1 / -1; }
+    .entry article { grid-column: 1 / -1; }
+  }
+  @media (max-width: 760px) {
+    .entry .grid { padding-top: 44px; padding-bottom: 72px; }
+    .body { font-size: 17.5px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html %}
+<main class="entry">
+  <div class="wrap grid">
+    <aside class="side">
+      <a class="back" href="/#journal"><span class="num">←</span> Journal</a>
+      <p><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time><br>{{ d.place | escape }}</p>
+    </aside>
+    <article>
+      <h1>{{ page.title | escape }}</h1>
+      <div class="body">
+{{ content }}
+      </div>
+    </article>
+  </div>
+</main>
+{% include foot.html %}
+</body>
+</html>
