@@ -23,7 +23,7 @@ layout: null
   .hero .grid { padding-top: 72px; padding-bottom: 56px; align-items: start; }
   .hero h1 { grid-column: span 9; font-weight: 700; font-size: clamp(64px, 11.6vw, 168px); line-height: 0.9; letter-spacing: -0.045em; }
   .hero .aside { grid-column: span 3; display: flex; flex-direction: column; gap: 12px; font-size: 15px; line-height: 1.5; padding-top: calc(clamp(64px, 11.6vw, 168px) * 0.06); }
-  .zh { width: 22px; height: 22px; border: 1px solid var(--blue); background: linear-gradient(to bottom left, #fff 50%, var(--blue) 50%); }
+  .zh { display: block; width: 22px; height: 22px; }
   .hero .place { font-weight: 500; }
   .hero .intro { color: var(--muted); }
   .band { display: block; width: 100%; height: clamp(300px, 43vw, 620px); object-fit: cover; object-position: center 55%; }
@@ -70,7 +70,7 @@ layout: null
     <div class="wrap grid">
       <h1>{{ d.tagline_1 | escape }}<br>{{ d.tagline_2 | escape }}</h1>
       <div class="aside">
-        <div class="zh" aria-hidden="true"></div>
+        <svg class="zh" viewBox="0 0 22 22" width="22" height="22" aria-hidden="true"><rect x="0.5" y="0.5" width="21" height="21" fill="#fff" stroke="#0F69B4"/><polygon points="0,0 22,22 0,22" fill="#0F69B4"/></svg>
         <p class="place">{{ d.place | escape }}<br>{{ d.coordinates | escape }}</p>
         <p class="intro">{{ d.intro | escape }}</p>
       </div>
