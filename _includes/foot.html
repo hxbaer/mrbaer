@@ -7,7 +7,7 @@
     </div>
     <div class="small">
       <span>© {{ site.time | date: "%Y" }} Hans X. Baer</span>
-      {% if d.hero_credit %}<span>{{ d.hero_credit | escape }}</span>{% endif %}
+      {% assign credit = d.hero_credit | strip %}{% if credit != "" %}<span>{{ credit | escape }}</span>{% endif %}
     </div>
   </div>
 </footer>
