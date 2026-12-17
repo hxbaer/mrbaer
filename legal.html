@@ -1,0 +1,45 @@
+---
+layout: null
+permalink: /legal/
+---
+{% assign l = site.data.legal %}{% assign d = site.data.home %}<!DOCTYPE html>
+<html lang="en">
+<head>
+{% include head.html %}
+<title>{{ l.title | escape }} – {{ d.name | escape }}</title>
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://www.mrbaer.ch/legal/">
+<style>
+  .legal .grid { padding-top: 72px; padding-bottom: 110px; }
+  .legal h1 { grid-column: 1 / -1; font-weight: 700; font-size: clamp(44px, 6.4vw, 84px); line-height: 0.95; letter-spacing: -0.035em; margin-bottom: 40px; }
+  .legal section { display: contents; }
+  .legal h2 { grid-column: span 3; font-size: 15px; font-weight: 700; padding-top: 22px; border-top: 2px solid var(--ink); }
+  .legal .body { grid-column: span 9; padding-top: 22px; border-top: 2px solid var(--ink); margin-bottom: 48px; font-size: 16px; line-height: 1.65; color: #333; }
+  .legal .body h3 { font-size: 15px; font-weight: 700; color: var(--ink); margin: 20px 0 4px; }
+  .legal .body h3:first-child { margin-top: 0; }
+  .legal .body a { border-bottom: 2px solid var(--blue); }
+  .legal .updated { grid-column: 4 / -1; font-size: 13px; color: var(--muted); }
+  @media (max-width: 760px) {
+    .legal .grid { padding-top: 40px; padding-bottom: 72px; }
+    .legal h2, .legal .body, .legal .updated { grid-column: 1 / -1; }
+    .legal .body { border-top: 0; padding-top: 8px; }
+  }
+</style>
+</head>
+<body>
+{% include top.html %}
+<main class="legal">
+  <div class="wrap grid">
+    <h1>{{ l.title | escape }}</h1>
+{%- for s in l.sections %}
+    <section{% if s.anchor != "" %} id="{{ s.anchor }}"{% endif %}>
+      <h2>{{ s.heading | escape }}</h2>
+      <div class="body">{{ s.body }}</div>
+    </section>
+{%- endfor %}
+    <p class="updated">Last updated: {{ l.updated | escape }}</p>
+  </div>
+</main>
+{% include foot.html %}
+</body>
+</html>

@@ -51,6 +51,22 @@ content:
       - { name: share_description, label: "Teilen: Beschreibung (Vorschau auf WhatsApp, LinkedIn etc.)", type: text }
       - { name: share_image, label: "Teilen: Vorschaubild", type: image, description: "1200 × 630 px, JPG." }
       - { name: share_image_alt, label: "Teilen: Alt-Text des Vorschaubilds", type: string }
+  - name: legal
+    label: Impressum & Datenschutz
+    type: file
+    path: _data/legal.yml
+    fields:
+      - { name: title, label: Titel, type: string }
+      - { name: seo_title, label: Browser-Tab, type: string }
+      - name: sections
+        label: Abschnitte
+        type: object
+        list: true
+        fields:
+          - { name: heading, label: Überschrift, type: string }
+          - { name: anchor, label: Anker, type: string }
+          - { name: body, label: Text, type: rich-text }
+      - { name: updated, label: Stand, type: string }
   - name: notfound
     label: Fehlerseite (404)
     type: file
