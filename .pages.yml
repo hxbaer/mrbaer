@@ -43,6 +43,7 @@ content:
       - { name: instagram, label: Instagram-Link, type: string }
       - { name: instagram_label, label: Instagram-Linktext, type: string }
       - { name: email, label: E-Mail, type: string }
+      - { name: email_label, label: E-Mail-Linktext, type: string }
       - { name: seo_title, label: "SEO: Seitentitel (Browser-Tab, Google)", type: string }
       - { name: seo_description, label: "SEO: Beschreibung für Google", type: text }
       - { name: share_description, label: "Teilen: Beschreibung (Vorschau auf WhatsApp, LinkedIn etc.)", type: text }
