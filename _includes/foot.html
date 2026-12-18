@@ -1,6 +1,6 @@
 {% assign d = site.data.home %}<footer class="foot" id="contact">
   <div class="wrap grid">
-    <p class="copy">© {{ site.time | date: "%Y" }} Hans X. Baer · <a href="/legal/">Legal &amp; privacy</a>{% assign credit = d.hero_credit | strip %}{% if credit != "" %} · {{ credit | escape }}{% endif %}</p>
+    <p class="copy">Hans X. Baer · <a href="/legal/">Legal &amp; privacy</a>{% assign credit = d.hero_credit | strip %}{% if credit != "" %} · {{ credit | escape }}{% endif %}</p>
     <div class="links">
       <a href="{{ d.instagram }}" rel="noopener">{{ d.instagram_label | escape }}</a>
       <a href="mailto:{{ d.email }}">{{ d.email_label | default: d.email | escape }}</a>
