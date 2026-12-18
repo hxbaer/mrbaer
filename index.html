@@ -80,7 +80,7 @@ layout: null
       <div class="text">
         <h2>{{ d.about_heading | escape }}</h2>
         <div class="welcome">{{ d.welcome | markdownify }}</div>
-        <p class="sign">{{ d.signature | escape }}</p>
+        {% assign sig = d.signature | strip %}{% if sig != "" %}<p class="sign">{{ sig | escape }}</p>{% endif %}
         <div class="links">
           <a href="/journal/">Read the journal <span class="num">→</span></a>
           <a href="{{ d.about_link }}">{{ d.about_text | escape }} <span class="num">→</span></a>
